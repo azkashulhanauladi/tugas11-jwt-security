@@ -8,9 +8,10 @@ async function bootstrap() {
   app.use(helmet());
 
   app.enableCors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    credentials: true,
-  });
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+  credentials: true,
+});
 
   await app.listen(process.env.PORT || 3000);
 }
