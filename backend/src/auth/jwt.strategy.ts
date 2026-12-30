@@ -8,7 +8,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: 'RAHASIA_JWT_TUGAS_11',
+      secretOrKey: process.env.JWT_SECRET || 'dev_secret_sementara',
     });
   }
 
