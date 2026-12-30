@@ -14,7 +14,7 @@ import { TasksModule } from './tasks/tasks.module';
       url: process.env.DATABASE_URL,
       autoLoadEntities: true,
       ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-      synchronize: process.env.NODE_ENV !== 'production',
+      synchronize: true,
     }),
     ThrottlerModule.forRoot([
       {
